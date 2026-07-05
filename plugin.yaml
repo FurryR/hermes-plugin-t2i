@@ -1,0 +1,40 @@
+name: t2i
+label: Markdown → Image Renderer
+kind: standalone
+version: 0.1.0
+description: >
+  Renders Markdown text to PNG via a persistent Playwright/Chromium
+  instance. Designed for platforms with long-message risk controls (e.g. QQ).
+  Adapter-side optional import — absence degrades gracefully to chunked text.
+author: kumagai-ryo
+optional_env:
+  - name: T2I_FONT_DIR
+    description: >
+      追加字体目录（冒号分隔多个路径）。用于指向系统未自动检测到的
+      CJK 字体，如 /usr/share/fonts/noto-cjk。
+      Chromium 通过 CSS @font-face 加载，需为本地可访问路径。
+    prompt: "Extra font directories (colon-separated)"
+    password: false
+  - name: T2I_WIDTH
+    description: "渲染视口宽度，单位 px（默认 720）。影响换行和块布局。"
+    prompt: "Viewport width px"
+    password: false
+  - name: T2I_DPI
+    description: >
+      输出分辨率，映射为 Playwright 的 device_scale_factor（默认 2）。
+      建议取值 1、2、3；过高会显著增大图片体积。
+    prompt: "Device scale factor (1|2|3)"
+    password: false
+  - name: T2I_THEME
+    description: "配色主题：light（默认）或 dark。"
+    prompt: "Theme (light|dark)"
+    password: false
+  - name: T2I_THRESHOLD
+    description: >
+      触发渲染的字符数阈值（默认 300）。
+      低于此值的消息直接发纯文本，避免对短消息引入渲染延迟。
+      设为极大值（如 999999）等效于在不卸载插件的情况下禁用渲染。
+    prompt: "Char threshold to trigger rendering"
+    password: false
+provides_tools:
+  - t2i_render
